@@ -20,9 +20,9 @@ RUN apt-get update && apt-get install -y nginx && rm -rf /var/lib/apt/lists/*
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY start.sh /app/start.sh
 
-# Build Next.js frontend and prepare script
+# Build Next.js frontend with API URL pointing to NGINX proxy
 RUN chmod +x /app/start.sh && \
-    cd edusync-next && npm run build
+    cd edusync-next && NEXT_PUBLIC_API_URL=/api npm run build
 
 # Expose the required port
 EXPOSE 7860
