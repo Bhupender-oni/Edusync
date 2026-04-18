@@ -22,7 +22,7 @@ const httpServer = createServer(app);
 const corsOptions = {
   origin:
     process.env.NODE_ENV === "production"
-      ? ["https://your-frontend.vercel.app"]
+      ? ["https://bhuppi1613-edusync.hf.space", "http://localhost:3000"]
       : ["http://localhost:3000"],
   credentials: true,
 };
@@ -118,7 +118,7 @@ const io = new Server(httpServer, {
 setupSocketHandlers(io);
 
 const PORT = process.env.PORT || 5000;
-httpServer.listen(PORT, "localhost", () => {
+httpServer.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
   console.log(`🤖 Ollama: ${getOllamaStatus().baseUrl || "not configured"}`);
   console.log(`📦 Database: Supabase (${process.env.SUPABASE_URL ? "✅" : "❌"})`);

@@ -1,21 +1,20 @@
 #!/bin/sh
 
-set -e
-
 echo "Starting backend..."
 cd /app/backend
-npm start > /tmp/backend.log 2>&1 &
+npm start &
 BACKEND_PID=$!
 echo "Backend PID: $BACKEND_PID"
 
+sleep 3
+
 echo "Starting frontend..."
 cd /app/edusync-next
-npm start > /tmp/frontend.log 2>&1 &
+npm start &
 FRONTEND_PID=$!
 echo "Frontend PID: $FRONTEND_PID"
 
-# Give services time to start
-sleep 5
+sleep 3
 
 echo "Starting NGINX..."
 nginx -g 'daemon off;'
